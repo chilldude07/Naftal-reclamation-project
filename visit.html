@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معلومات الزيارة - نفطال</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <img src="naftal-logo.webp" alt="شعار نفطال" class="logo">
+            <h1>معلومات الزيارة</h1>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress-step active">1</div>
+                <div class="progress-step">2</div>
+                <div class="progress-step">3</div>
+                <div class="progress-step">4</div>
+            </div>
+
+            <form class="form-container" id="visitForm">
+                <div class="form-group">
+                    <label for="visitDate">تاريخ زيارتكم:</label>
+                    <input type="date" id="visitDate" name="visitDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="visitTime">الوقت التقريبي للزيارة:</label>
+                    <select id="visitTime" name="visitTime" required>
+                        <option value="">اختر الوقت</option>
+                        <option value="صباحاً">صباحاً</option>
+                        <option value="ظهراً">ظهراً</option>
+                        <option value="مساءً">مساءً</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>الخدمة/الخدمات المستعملة (يمكن اختيار عدة خيارات):</label>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="services" value="الوقود">
+                            <span>الوقود (بنزين/مازوت)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="services" value="الزيوت">
+                            <span>الزيوت</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="services" value="الإطارات">
+                            <span>الإطارات</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="services" value="منتجات التنظيف">
+                            <span>منتجات التنظيف</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="services" value="محطة الغسل">
+                            <span>محطة الغسل</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="services" value="تغيير الزيت">
+                            <span>تغيير الزيت</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="services" value="إصلاح الإطارات">
+                            <span>إصلاح الإطارات</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="services" value="الغسل/المبيض ماركت">
+                            <span>الغسل/المبيض ماركت</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="services" value="المطعم">
+                            <span>المطعم</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="services" value="المراحيض">
+                            <span>المراحيض</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="services" value="قاعة الصلاة">
+                            <span>قاعة الصلاة</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" onclick="goToPage('index.html')" class="btn-secondary">العودة</button>
+                    <button type="submit" class="btn-primary">التالي</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('visitForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            saveFormData('visit', {
+                visitDate: formData.get('visitDate'),
+                visitTime: formData.get('visitTime'),
+                services: formData.getAll('services')
+            });
+            goToPage('satisfaction.html');
+        });
+
+        // Load saved data
+        window.addEventListener('load', function() {
+            const savedData = getFormData('visit');
+            if (savedData) {
+                if (savedData.visitDate) document.getElementById('visitDate').value = savedData.visitDate;
+                if (savedData.visitTime) document.getElementById('visitTime').value = savedData.visitTime;
+                if (savedData.services) {
+                    savedData.services.forEach(service => {
+                        const checkbox = document.querySelector(`input[name="services"][value="${service}"]`);
+                        if (checkbox) checkbox.checked = true;
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

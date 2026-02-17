@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقييم الخدمة - نفطال</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <img src="naftal-logo.webp" alt="شعار نفطال" class="logo">
+            <h1>تقييم الخدمة</h1>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress-step completed">1</div>
+                <div class="progress-step active">2</div>
+                <div class="progress-step">3</div>
+                <div class="progress-step">4</div>
+            </div>
+
+            <form class="form-container" id="satisfactionForm">
+                <p class="evaluation-instruction">يرجى تقييم رضاكم على مقياس من 1 إلى 5، حيث:<br>
+                1 = سيء جداً / 2 = ضعيف / 3 = متوسط / 4 = جيد / 5 = ممتاز</p>
+
+                <div class="rating-section">
+                    <h3>1) جودة ونظافة المحطة بشكل عام</h3>
+                    <div class="rating-options">
+                        <label class="rating-option">
+                            <input type="radio" name="cleanliness" value="ممتاز" required>
+                            <div class="rating-card excellent">
+                                <div class="emoji">😍</div>
+                                <span>ممتاز</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="cleanliness" value="جيد" required>
+                            <div class="rating-card good">
+                                <div class="emoji">😊</div>
+                                <span>جيد</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="cleanliness" value="متوسط" required>
+                            <div class="rating-card average">
+                                <div class="emoji">😐</div>
+                                <span>متوسط</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="cleanliness" value="ضعيف" required>
+                            <div class="rating-card poor">
+                                <div class="emoji">😞</div>
+                                <span>ضعيف</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="cleanliness" value="سيء جداً" required>
+                            <div class="rating-card very-poor">
+                                <div class="emoji">😡</div>
+                                <span>سيء جداً</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="rating-section">
+                    <h3>2) سرعة الخدمة (تزويد، الوقود، الدفع المطعم)</h3>
+                    <div class="rating-options">
+                        <label class="rating-option">
+                            <input type="radio" name="speed" value="ممتاز" required>
+                            <div class="rating-card excellent">
+                                <div class="emoji">😍</div>
+                                <span>ممتاز</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="speed" value="جيد" required>
+                            <div class="rating-card good">
+                                <div class="emoji">😊</div>
+                                <span>جيد</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="speed" value="متوسط" required>
+                            <div class="rating-card average">
+                                <div class="emoji">😐</div>
+                                <span>متوسط</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="speed" value="ضعيف" required>
+                            <div class="rating-card poor">
+                                <div class="emoji">😞</div>
+                                <span>ضعيف</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="speed" value="سيء جداً" required>
+                            <div class="rating-card very-poor">
+                                <div class="emoji">😡</div>
+                                <span>سيء جداً</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="rating-section">
+                    <h3>3) لطف واحترافية المستخدمين</h3>
+                    <div class="rating-options">
+                        <label class="rating-option">
+                            <input type="radio" name="staff" value="ممتاز" required>
+                            <div class="rating-card excellent">
+                                <div class="emoji">😍</div>
+                                <span>ممتاز</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="staff" value="جيد" required>
+                            <div class="rating-card good">
+                                <div class="emoji">😊</div>
+                                <span>جيد</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="staff" value="متوسط" required>
+                            <div class="rating-card average">
+                                <div class="emoji">😐</div>
+                                <span>متوسط</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="staff" value="ضعيف" required>
+                            <div class="rating-card poor">
+                                <div class="emoji">😞</div>
+                                <span>ضعيف</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="staff" value="سيء جداً" required>
+                            <div class="rating-card very-poor">
+                                <div class="emoji">😡</div>
+                                <span>سيء جداً</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="rating-section">
+                    <h3>4) توفر المنتجات (الوقود، منتجات، المتجر)</h3>
+                    <div class="rating-options">
+                        <label class="rating-option">
+                            <input type="radio" name="availability" value="ممتاز" required>
+                            <div class="rating-card excellent">
+                                <div class="emoji">😍</div>
+                                <span>ممتاز</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="availability" value="جيد" required>
+                            <div class="rating-card good">
+                                <div class="emoji">😊</div>
+                                <span>جيد</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="availability" value="متوسط" required>
+                            <div class="rating-card average">
+                                <div class="emoji">😐</div>
+                                <span>متوسط</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="availability" value="ضعيف" required>
+                            <div class="rating-card poor">
+                                <div class="emoji">😞</div>
+                                <span>ضعيف</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="availability" value="سيء جداً" required>
+                            <div class="rating-card very-poor">
+                                <div class="emoji">😡</div>
+                                <span>سيء جداً</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="rating-section">
+                    <h3>5) أسعار المنتجات/الخدمات (انطباعك العام)</h3>
+                    <div class="rating-options">
+                        <label class="rating-option">
+                            <input type="radio" name="pricing" value="ممتاز" required>
+                            <div class="rating-card excellent">
+                                <div class="emoji">😍</div>
+                                <span>ممتاز</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="pricing" value="جيد" required>
+                            <div class="rating-card good">
+                                <div class="emoji">😊</div>
+                                <span>جيد</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="pricing" value="متوسط" required>
+                            <div class="rating-card average">
+                                <div class="emoji">😐</div>
+                                <span>متوسط</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="pricing" value="ضعيف" required>
+                            <div class="rating-card poor">
+                                <div class="emoji">😞</div>
+                                <span>ضعيف</span>
+                            </div>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="pricing" value="سيء جداً" required>
+                            <div class="rating-card very-poor">
+                                <div class="emoji">😡</div>
+                                <span>سيء جداً</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" onclick="goToPage('visit.html')" class="btn-secondary">السابق</button>
+                    <button type="submit" class="btn-primary">التالي</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('satisfactionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            saveFormData('satisfaction', {
+                cleanliness: formData.get('cleanliness'),
+                speed: formData.get('speed'),
+                staff: formData.get('staff'),
+                availability: formData.get('availability'),
+                pricing: formData.get('pricing')
+            });
+            goToPage('complaints.html');
+        });
+
+        // Load saved data
+        window.addEventListener('load', function() {
+            const savedData = getFormData('satisfaction');
+            if (savedData) {
+                Object.keys(savedData).forEach(key => {
+                    if (savedData[key]) {
+                        const radio = document.querySelector(`input[name="${key}"][value="${savedData[key]}"]`);
+                        if (radio) radio.checked = true;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

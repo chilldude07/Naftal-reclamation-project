@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشكاوى والملاحظات - نفطال</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <img src="naftal-logo.webp" alt="شعار نفطال" class="logo">
+            <h1>الشكاوى والملاحظات</h1>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress-step completed">1</div>
+                <div class="progress-step completed">2</div>
+                <div class="progress-step active">3</div>
+                <div class="progress-step">4</div>
+            </div>
+
+            <form class="form-container" id="complaintsForm">
+                <div class="form-group">
+                    <label>1) هل واجهتم مشكلاً أو حادثاً خلال زيارتكم؟</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="hasComplaint" value="yes" onchange="toggleComplaintArea()">
+                            <span>نعم</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="hasComplaint" value="no" onchange="toggleComplaintArea()">
+                            <span>لا</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="complaintArea" class="form-group" style="display: none;">
+                    <label for="complaintDescription">إذا نعم، يرجى وصف المشكلة باختصار:</label>
+                    <textarea id="complaintDescription" name="complaintDescription" 
+                              placeholder="اكتب نص حر - 200 حرف كحد أقصى" maxlength="200"></textarea>
+                    <small class="char-count">0/200 حرف</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="suggestions">2) هل لديكم اقتراحات لتحسين خدماتنا؟</label>
+                    <textarea id="suggestions" name="suggestions" 
+                              placeholder="اكتب نص حر - 300 حرف كحد أقصى" maxlength="300"></textarea>
+                    <small class="char-count">0/300 حرف</small>
+                </div>
+
+                <div class="form-group">
+                    <label>3) هل توصي بهذه المحطة لأقاربك؟</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="recommend" value="yes">
+                            <span>نعم</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="recommend" value="no">
+                            <span>لا</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="recommend" value="maybe">
+                            <span>ربما</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" onclick="goToPage('satisfaction.html')" class="btn-secondary">السابق</button>
+                    <button type="submit" class="btn-primary">التالي</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Character counters
+        document.getElementById('complaintDescription').addEventListener('input', function() {
+            const count = this.value.length;
+            this.nextElementSibling.textContent = `${count}/200 حرف`;
+        });
+
+        document.getElementById('suggestions').addEventListener('input', function() {
+            const count = this.value.length;
+            this.nextElementSibling.textContent = `${count}/300 حرف`;
+        });
+
+        function toggleComplaintArea() {
+            const hasComplaint = document.querySelector('input[name="hasComplaint"]:checked');
+            const complaintArea = document.getElementById('complaintArea');
+            
+            if (hasComplaint && hasComplaint.value === 'yes') {
+                complaintArea.style.display = 'block';
+            } else {
+                complaintArea.style.display = 'none';
+                document.getElementById('complaintDescription').value = '';
+            }
+        }
+
+        document.getElementById('complaintsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            saveFormData('complaints', {
+                hasComplaint: formData.get('hasComplaint'),
+                complaintDescription: formData.get('complaintDescription'),
+                suggestions: formData.get('suggestions'),
+                recommend: formData.get('recommend')
+            });
+            goToPage('summary.html');
+        });
+
+        // Load saved data
+        window.addEventListener('load', function() {
+            const savedData = getFormData('complaints');
+            if (savedData) {
+                if (savedData.hasComplaint) {
+                    const radio = document.querySelector(`input[name="hasComplaint"][value="${savedData.hasComplaint}"]`);
+                    if (radio) {
+                        radio.checked = true;
+                        toggleComplaintArea();
+                    }
+                }
+                if (savedData.complaintDescription) {
+                    document.getElementById('complaintDescription').value = savedData.complaintDescription;
+                }
+                if (savedData.suggestions) {
+                    document.getElementById('suggestions').value = savedData.suggestions;
+                }
+                if (savedData.recommend) {
+                    const radio = document.querySelector(`input[name="recommend"][value="${savedData.recommend}"]`);
+                    if (radio) radio.checked = true;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

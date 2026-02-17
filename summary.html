@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملخص البيانات - نفطال</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <img src="naftal-logo.webp" alt="شعار نفطال" class="logo">
+            <h1>ملخص البيانات</h1>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress-step completed">1</div>
+                <div class="progress-step completed">2</div>
+                <div class="progress-step completed">3</div>
+                <div class="progress-step active">4</div>
+            </div>
+
+            <div class="summary-container" id="summaryContent">
+                <!-- Content will be loaded by JavaScript -->
+            </div>
+
+            <div class="form-actions">
+                <button type="button" onclick="goToPage('complaints.html')" class="btn-secondary">السابق</button>
+                <button type="button" onclick="printSummary()" class="btn-primary">طباعة</button>
+                <button type="button" onclick="exportData()" class="btn-primary">تصدير</button>
+                <button type="button" onclick="startOver()" class="btn-warning">بداية جديدة</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        function loadSummary() {
+            const visitData = getFormData('visit');
+            const satisfactionData = getFormData('satisfaction');
+            const complaintsData = getFormData('complaints');
+
+            const summaryHTML = `
+                <div class="summary-section">
+                    <h3>📋 معلومات الزيارة</h3>
+                    <div class="summary-item">
+                        <strong>تاريخ الزيارة:</strong> ${visitData?.visitDate || 'غير محدد'}
+                    </div>
+                    <div class="summary-item">
+                        <strong>الوقت التقريبي:</strong> ${visitData?.visitTime || 'غير محدد'}
+                    </div>
+                    <div class="summary-item">
+                        <strong>الخدمات المستخدمة:</strong> ${visitData?.services ? visitData.services.join(', ') : 'غير محدد'}
+                    </div>
+                </div>
+
+                <div class="summary-section">
+                    <h3>⭐ تقييم الخدمة</h3>
+                    <div class="summary-item">
+                        <strong>جودة ونظافة المحطة:</strong> ${getEmojiForRating(satisfactionData?.cleanliness)} ${satisfactionData?.cleanliness || 'غير محدد'}
+                    </div>
+                    <div class="summary-item">
+                        <strong>سرعة الخدمة:</strong> ${getEmojiForRating(satisfactionData?.speed)} ${satisfactionData?.speed || 'غير محدد'}
+                    </div>
+                    <div class="summary-item">
+                        <strong>لطف واحترافية المستخدمين:</strong> ${getEmojiForRating(satisfactionData?.staff)} ${satisfactionData?.staff || 'غير محدد'}
+                    </div>
+                    <div class="summary-item">
+                        <strong>توفر المنتجات:</strong> ${getEmojiForRating(satisfactionData?.availability)} ${satisfactionData?.availability || 'غير محدد'}
+                    </div>
+                    <div class="summary-item">
+                        <strong>أسعار المنتجات/الخدمات:</strong> ${getEmojiForRating(satisfactionData?.pricing)} ${satisfactionData?.pricing || 'غير محدد'}
+                    </div>
+                </div>
+
+                <div class="summary-section">
+                    <h3>📝 الشكاوى والملاحظات</h3>
+                    <div class="summary-item">
+                        <strong>وجود مشكلة:</strong> ${complaintsData?.hasComplaint === 'yes' ? 'نعم' : 'لا'}
+                    </div>
+                    ${complaintsData?.hasComplaint === 'yes' && complaintsData?.complaintDescription ? `
+                    <div class="summary-item">
+                        <strong>وصف المشكلة:</strong>
+                        <div class="summary-text">${complaintsData.complaintDescription}</div>
+                    </div>` : ''}
+                    ${complaintsData?.suggestions ? `
+                    <div class="summary-item">
+                        <strong>الاقتراحات:</strong>
+                        <div class="summary-text">${complaintsData.suggestions}</div>
+                    </div>` : ''}
+                    <div class="summary-item">
+                        <strong>التوصية بالمحطة:</strong> ${getRecommendText(complaintsData?.recommend)}
+                    </div>
+                </div>
+
+                <div class="summary-footer">
+                    <p>تم إنشاء هذا التقرير في: ${new Date().toLocaleDateString('ar-SA')}</p>
+                </div>
+            `;
+
+            document.getElementById('summaryContent').innerHTML = summaryHTML;
+        }
+
+        function getEmojiForRating(rating) {
+            switch(rating) {
+                case 'ممتاز': return '😍';
+                case 'جيد': return '😊';
+                case 'متوسط': return '😐';
+                case 'ضعيف': return '😞';
+                case 'سيء جداً': return '😡';
+                default: return '';
+            }
+        }
+
+        function getRecommendText(recommend) {
+            switch(recommend) {
+                case 'yes': return 'نعم';
+                case 'no': return 'لا';
+                case 'maybe': return 'ربما';
+                default: return 'غير محدد';
+            }
+        }
+
+        function printSummary() {
+            window.print();
+        }
+
+        function exportData() {
+            const allData = {
+                visit: getFormData('visit'),
+                satisfaction: getFormData('satisfaction'),
+                complaints: getFormData('complaints'),
+                exportDate: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(allData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `naftal-complaint-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+        }
+
+        function startOver() {
+            if (confirm('هل أنت متأكد من أنك تريد البدء من جديد؟ سيتم حذف جميع البيانات المدخلة.')) {
+                clearAllData();
+                goToPage('index.html');
+            }
+        }
+
+        window.addEventListener('load', loadSummary);
+    </script>
+</body>
+</html>
